@@ -1,0 +1,254 @@
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f7f7e9;
+    display: flex;
+    justify-content: center;
+    padding: 30px;
+    margin: 0;
+    align-items: flex-start; /* Alineación al inicio del contenido */
+}
+
+.container {
+    width: 95%;
+    max-width: 1200px;
+    text-align: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Estilo Base de Nodos */
+.concept-node {
+    border: 1px solid #ccc;
+    border-radius: 15px;
+    padding: 15px;
+    margin: 10px 0;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Estilo de Contenido Interno */
+.concept-node h1, .concept-node h2, .concept-node h3, .concept-node h4 {
+    margin: 0 0 5px 0;
+    color: #333;
+}
+.concept-node p {
+    margin: 5px 0 0 0;
+    font-size: 0.9em;
+    color: #555;
+}
+
+/* TÍTULO PRINCIPAL */
+.main-title {
+    background-color: #c9e4e4;
+    border-radius: 25px;
+    border: 2px solid #a9d4d4;
+    max-width: 400px;
+}
+
+/* NODO CONTEXTO */
+.context-box {
+    background-color: #fce8cc;
+    border-color: #fbc287;
+    max-width: 600px;
+}
+
+/* NODO DATO CLAVE INTERMEDIO */
+.key-concept-row {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+.key-concept-box {
+    background-color: #d1f7d1; /* Verde más claro */
+    border-color: #a0e0a0;
+    max-width: 300px;
+}
+
+
+/* SECCIONES PRINCIPALES (3 RAMAS) */
+.sections-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.section-column {
+    flex: 1;
+    min-width: 30%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+/* Títulos de Rama (Similar a Idea Linda/Genial/Moderna) */
+.section-title {
+    font-size: 1.1em;
+    padding: 15px;
+    border-radius: 20px;
+    border: 2px solid;
+    box-shadow: none;
+    width: 90%;
+}
+
+.idea-linda {
+    background-color: #f0c4d6; /* Rosa */
+    border-color: #e597af;
+}
+
+.idea-genial {
+    background-color: #c4f0c4; /* Verde */
+    border-color: #97e597;
+}
+
+.idea-moderna {
+    background-color: #c4d6f0; /* Azul */
+    border-color: #97afe5;
+}
+
+/* Sub-secciones (Contenido Detallado) */
+.sub-section {
+    background-color: #ffffff;
+    border-color: #a8a8a8;
+    margin-top: 15px;
+    max-width: 90%;
+    text-align: left;
+}
+
+/* NODO INFERIOR (OPORTUNIDADES) */
+.conclusion-box {
+    background-color: #e2c4f0; /* Morado claro */
+    border-color: #b797e5;
+    max-width: 800px;
+}
+
+/* --- ESTILOS DE LÍNEAS (Conectores) --- */
+
+/* Líneas Verticales */
+.line-v-lg, .line-v-sm {
+    background-color: #888;
+    width: 2px;
+    margin: 5px auto;
+    z-index: 0;
+}
+.line-v-lg { height: 40px; }
+.line-v-sm { height: 20px; }
+
+/* Flechas (Simulación con pseudoelemento) */
+.concept-node::after {
+    content: '';
+    position: absolute;
+    bottom: -10px; /* Posicionado bajo la caja */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 8px solid #888; /* El color de la línea */
+    z-index: 0;
+}
+
+/* Ocultar flecha del último nodo para que no apunte al vacío */
+.conclusion-box::after, .sub-section:last-child::after, .main-title::after, .context-box::after {
+    display: none;
+}
+/* Re-habilitar flecha para el contexto y el nodo clave ya que se conecta a una línea */
+.context-box::after, .key-concept-box::after {
+    display: block; 
+}
+
+
+/* Línea Horizontal Superior (Conecta las 3 Ramas) */
+.line-h {
+    position: relative;
+    width: 80%; /* Ancho que cubre la distancia de las 3 ramas */
+    height: 2px;
+    background-color: #888;
+    margin: 0 auto 20px auto;
+    z-index: 0;
+}
+/* Conectores verticales que bajan desde la línea horizontal a los títulos de rama */
+.section-column .section-title::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 20px;
+    background-color: #888;
+    z-index: 0;
+}
+
+/* Línea Horizontal Inferior (Conecta las 3 Oportunidades) */
+.line-h-bottom {
+    position: relative;
+    width: 80%;
+    height: 2px;
+    background-color: #888;
+    margin: 0 auto 20px auto;
+    z-index: 0;
+}
+/* Conectores verticales que suben desde la línea horizontal a las oportunidades */
+.bottom-row .section-column .sub-section::before {
+    content: '';
+    position: absolute;
+    top: -30px; /* Conecta con la línea horizontal que está arriba */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 30px;
+    background-color: #888;
+    z-index: 0;
+}
+/* Conector vertical que baja del nodo Oportunidades a la línea horizontal */
+.conclusion-box::before {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 20px;
+    background-color: #888;
+    z-index: 0;
+}
+/* Añadir flecha al nodo Oportunidades */
+.conclusion-box::after {
+    display: block;
+    bottom: -30px; 
+    border-top: 8px solid #888; 
+}
+
+
+/* Responsivo: Apilar en pantallas pequeñas */
+@media (max-width: 768px) {
+    .sections-row {
+        flex-direction: column;
+        align-items: center;
+        gap: 0; /* Eliminar el espacio horizontal */
+    }
+    .section-column {
+        width: 90%;
+        margin-bottom: 20px;
+    }
+    .line-h, .line-h-bottom {
+        display: none; /* Ocultar líneas horizontales complejas */
+    }
+    .section-column .section-title::before, .bottom-row .section-column .sub-section::before {
+        display: none; /* Ocultar conectores asociados a líneas horizontales */
+    }
+    .section-column .section-title {
+        margin-bottom: 0;
+    }
+}
